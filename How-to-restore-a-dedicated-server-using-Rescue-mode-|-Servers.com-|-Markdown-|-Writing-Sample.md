@@ -19,7 +19,7 @@ Use credentials to access the server via SSH:
 $ ssh 123.45.67.89 -l root
 Warning: Permanently added '123.45.67.89' (RSA) to the list of known hosts.
 root@123.45.67.89's password:
-* Welcome to DMGMTSrvInit 1.0 x86_64 [based on CentOS 6 x86_64]```
+* Welcome to DMGMTSrvInit 1.0 x86_64 [based on CentOS 6 x86_64]
 
 Dell OpenManage Deployment Toolkit:
 - RAID:    raidcfg
