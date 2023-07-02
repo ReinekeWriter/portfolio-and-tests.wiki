@@ -68,3 +68,36 @@ sda                                 8:0    0  1.8T  0 disk
 ```
 It seems like the **/dev/mapper/C1500302784I0-rootfs** disk contains the root partition and the **/dev/md127** disk contains **/boot**.
 
+Mount these partitions:
+```
+mkdir /mnt/root
+mount /dev/mapper/C1500302784I0-rootfs /mnt/root
+mount /dev/md127 /mnt/root/boot
+```
+
+You'll also need to mount several other partitions in order to make the **grub2-mkconfig** command work properly:
+```
+mount -o bind /dev /mnt/root/dev
+mount -o bind /sys /mnt/root/sys
+mount -t proc none /mnt/root/proc
+```
+Change the root directory using the **chroot** command:
+```
+chroot /mnt/root
+```
+Run the **grub2-mkconfig** command to generate a new GRUB configuration file:
+```
+[root@dmgmtsrvinit.pxe /]# grub2-mkconfig -o /boot/grub2/grub.cfg
+Generating grub configuration file ...
+  WARNING: Failed to connect to lvmetad. Falling back to device scanning.
+  WARNING: Failed to connect to lvmetad. Falling back to device scanning.
+Found linux image: /boot/vmlinuz-3.10.0-514.26.2.el7.x86_64
+Found initrd image: /boot/initramfs-3.10.0-514.26.2.el7.x86_64.img
+Found linux image: /boot/vmlinuz-3.10.0-514.el7.x86_64
+Found initrd image: /boot/initramfs-3.10.0-514.el7.x86_64.img
+Found linux image: /boot/vmlinuz-0-rescue-7dafe89409d74ef2a70c495f0148d7e3
+Found initrd image: /boot/initramfs-0-rescue-7dafe89409d74ef2a70c495f0148d7e3.img
+  WARNING: Failed to connect to lvmetad. Falling back to device scanning.
+  WARNING: Failed to connect to lvmetad. Falling back to device scanning.
+done
+```
