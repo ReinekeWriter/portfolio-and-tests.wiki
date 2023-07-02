@@ -1,4 +1,4 @@
-In cases when an OS is affected by critical system errors or the server is unable to boot properly, the Portal feature called Rescue mode may come in handy.
+When an OS is affected by critical system errors or the server is unable to boot properly, the Portal feature called Rescue mode may come in handy.
 
 This feature is suitable for the recovery of most Linux-based operating systems.
 
@@ -9,12 +9,62 @@ Imagine that something went wrong with the OS configuration, for example, the GR
 
 This issue might be solved in a number of ways, one of which is using the Rescue mode.
 
-Press the "Reboot to rescue" button in the Customer Portal and wait for an email containing temporary login credentials (this usually takes up to 10 minutes).
+Click the "Reboot to rescue" button on the Customer Portal page and wait for an email containing temporary login credentials (this usually takes up to 10 minutes).
+
+![Click the Rescue mode button](https://github.com/ReinekeWriter/portfolio-and-tests/blob/main/how-to-restore-a-dedicated-server-using-rescue-mode-19.png)
 
 Use credentials to access the server via SSH:
+
+```
+$ ssh 123.45.67.89 -l root
+Warning: Permanently added '123.45.67.89' (RSA) to the list of known hosts.
+root@123.45.67.89's password:
+* Welcome to DMGMTSrvInit 1.0 x86_64 [based on CentOS 6 x86_64]```
+
+Dell OpenManage Deployment Toolkit:
+- RAID:    raidcfg
+- DRAC:    racadm4, racadm5, idracadm7
+- BIOS:    syscfg
+- SYSTEM:  omconfig, omreport, dsu
+
+Additional utils:
+- RAID:    mdadm
+- FS:      lvm, xfs, jfs, e2fs, nfs, ntfs, dosfs, parted, fdisk, cfdisk, sfdisk, grub
+- EDITORS: vi, nano, joe
+- SYSTEM:  dmidecode, smartmontools, testdisk, hddtemp, lshw, memtester, ipmitool
+- NETWORK: ethtool, tcpdump, mtr, traceroute, tcptraceroute, nmap, dstat
+- TOOLS:   rsync, lftp, curl, wget, nc, screen, mc, chkrootkit
+
+You can check speedtest files in your browser, url: http://<server ip>/
+```
 
 The list of available useful commands is displayed upon login.
 
 Now try to recover the GRUB configuration file.
 
-Get the list of available disks and partitions using the lsblk command:
+Get the list of available disks and partitions using the **lsblk** command:
+
+```
+[root@dmgmtsrvinit.pxe ~]# lsblk
+NAME                              MAJ:MIN RM  SIZE RO TYPE  MOUNTPOINT
+sdb                                 8:16   0  1.8T  0 disk
+├─sdb1                              8:17   0    1M  0 part
+├─sdb2                              8:18   0  500M  0 part
+│ └─md127                           9:127  0  500M  0 raid1
+└─sdb3                              8:19   0  1.8T  0 part
+  └─md126                           9:126  0  1.8T  0 raid1
+    ├─C1500302784I0-home (dm-0)   253:0    0  1.8T  0 lvm
+    ├─C1500302784I0-rootfs (dm-1) 253:1    0   10G  0 lvm
+    └─C1500302784I0-swap (dm-2)   253:2    0    2G  0 lvm
+sda                                 8:0    0  1.8T  0 disk
+├─sda1                              8:1    0    1M  0 part
+├─sda2                              8:2    0  500M  0 part
+│ └─md127                           9:127  0  500M  0 raid1
+└─sda3                              8:3    0  1.8T  0 part
+  └─md126                           9:126  0  1.8T  0 raid1
+    ├─C1500302784I0-home (dm-0)   253:0    0  1.8T  0 lvm
+    ├─C1500302784I0-rootfs (dm-1) 253:1    0   10G  0 lvm
+    └─C1500302784I0-swap (dm-2)   253:2    0    2G  0 lvm
+```
+It seems like the **/dev/mapper/C1500302784I0-rootfs** disk contains the root partition and the **/dev/md127** disk contains **/boot**.
+
