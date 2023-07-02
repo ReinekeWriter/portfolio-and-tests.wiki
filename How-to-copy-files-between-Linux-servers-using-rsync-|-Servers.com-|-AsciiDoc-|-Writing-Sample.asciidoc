@@ -66,4 +66,4 @@ When you specify the path to the source directory, pay attention to the *trailin
 
 Consider setting up the *_rsync daemon_* if you need to copy a larger volume of information over a private network. The usage of the daemon eliminates the overhead of SSH tunneling, yet the data is transferred unencrypted.
 
-Please refer to the *rsync* documentation for the instructions on how to launch *rsync* in daemon mode and for details on the *rsyncd.conf* configuration file.
+Please refer to the https://download.samba.org/pub/rsync/rsyncd.conf.html[*rsync documentation*, role="ext-link"] for the instructions on how to launch *rsync* in daemon mode and for details on the *rsyncd.conf* configuration file.
