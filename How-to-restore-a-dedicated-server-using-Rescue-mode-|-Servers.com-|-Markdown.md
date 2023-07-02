@@ -5,6 +5,8 @@ This feature is suitable for the recovery of most Linux-based operating systems.
 ## How to use Rescue mode
 Imagine that something went wrong with the OS configuration, for example, the GRUB loader configuration file is corrupted, and the server shows a black screen and is unable to boot:
 
+![Error message](portfolio-and-tests/how-to-restore-a-dedicated-server-using-rescue-mode-1.png)
+
 This issue might be solved in a number of ways, one of which is using the Rescue mode.
 
 Press the "Reboot to rescue" button in the Customer Portal and wait for an email containing temporary login credentials (this usually takes up to 10 minutes).
