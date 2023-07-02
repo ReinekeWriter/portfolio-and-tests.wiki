@@ -1,6 +1,5 @@
 Whether you need to copy files locally or transfer them to a remote server, you can do that with *rsync* – a file synchronization utility.
 
-
 == Getting rsync
 
 The following command installs *rsync* for CentOS distributions:
