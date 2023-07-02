@@ -2,6 +2,10 @@ When an OS is affected by critical system errors or the server is unable to boot
 
 This feature is suitable for the recovery of most Linux-based operating systems.
 
+## Table of contents
+[How to use Rescue mode](#How to use Rescue mode)
+[Exiting Rescue mode](#Exiting Rescue mode)
+
 ## How to use Rescue mode
 Imagine that something went wrong with the OS configuration, for example, the GRUB loader configuration file is corrupted, and the server shows a black screen and is unable to boot:
 
