@@ -62,8 +62,8 @@ rsync --archive --verbose --progress /local/source/ user@remotehost:/remote/dest
 
 When you specify the path to the source directory, pay attention to the *trailing slash* — the */* symbol — at the end of the directory name. The trailing slash means "the contents of." For example, if there is a trailing slash on the */source/*, rsync will copy the contents of */source/* to the */destination/*. If there is no trailing slash on the */source*, rsync will create a directory with the same name at the */destination/* and copy all the contents of the */source/* to the */destination/source/*. On the contrary, the trailing slash on the */destination/* does not make any difference.
 
-== The _rsync_ daemon
+== How to use the _rsync daemon_
 
-Consider setting up the *rsync daemon* if you need to copy a larger volume of information over a private network. The usage of the daemon eliminates the overhead of SSH tunneling, yet the data is transferred unencrypted.
+Consider setting up the *_rsync daemon_* if you need to copy a larger volume of information over a private network. The usage of the daemon eliminates the overhead of SSH tunneling, yet the data is transferred unencrypted.
 
 Please refer to the *rsync* documentation for the instructions on how to launch *rsync* in daemon mode and for details on the *rsyncd.conf* configuration file.
