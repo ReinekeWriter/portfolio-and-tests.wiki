@@ -9,9 +9,9 @@ Imagine that something went wrong with the OS configuration, for example, the GR
 
 This issue might be solved in a number of ways, one of which is using the Rescue mode.
 
-Click the "Reboot to rescue" button on the Customer Portal page and wait for an email containing temporary login credentials (this usually takes up to 10 minutes).
+Click the "**Reboot to rescue**" button on the Customer Portal page and wait for an email containing temporary login credentials (this usually takes up to 10 minutes).
 
-![Click the Rescue mode button](https://github.com/ReinekeWriter/portfolio-and-tests/blob/main/how-to-restore-a-dedicated-server-using-rescue-mode-19.png)
+![Click the Rescue mode button](https://github.com/ReinekeWriter/portfolio-and-tests/blob/main/how-to-restore-a-dedicated-server-using-rescue-mode-3.png)
 
 Use credentials to access the server via SSH:
 
@@ -101,3 +101,25 @@ Found initrd image: /boot/initramfs-0-rescue-7dafe89409d74ef2a70c495f0148d7e3.im
   WARNING: Failed to connect to lvmetad. Falling back to device scanning.
 done
 ```
+The command executed successfully, apart from a few warning messages.
+
+Exit the **chroot** environment and shut down the server properly.
+```
+[root@dmgmtsrvinit.pxe /]# exit
+[root@dmgmtsrvinit.pxe ~]# shutdown -h now
+
+Broadcast message from root@dmgmtsrvinit.pxe
+    (/dev/pts/0) at 18:29 ...
+
+The system is going down for halt NOW!
+[root@dmgmtsrvinit.pxe ~]# Connection to 123.45.67.89 closed by remote host.
+Connection to 123.45.67.89 closed.
+```
+## Exiting Rescue mode
+As soon as recovery tasks are complete, click the "**Exit rescue mode**" button on the Customer Portal page. The server will exit Rescue mode and boot normally into the OS installed on its disks.
+
+![Exut the chroot environment](https://github.com/ReinekeWriter/portfolio-and-tests/blob/main/how-to-restore-a-dedicated-server-using-rescue-mode-19.png)
+
+The loader is working again!
+
+![The loader is fixed](https://github.com/ReinekeWriter/portfolio-and-tests/blob/main/how-to-restore-a-dedicated-server-using-rescue-mode-21.png)
