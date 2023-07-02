@@ -2,7 +2,7 @@ When an OS is affected by critical system errors or the server is unable to boot
 
 This feature is suitable for the recovery of most Linux-based operating systems.
 
-## Table of contents
+# Table of contents
 [How to use Rescue mode](#how-to-use-rescue-mode)
 
 [Exiting Rescue mode](#exiting-rescue-mode)
